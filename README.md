@@ -35,6 +35,37 @@ cfg = ConfigManager("config.yaml")
 print(cfg.bot.token)  # 123abcde
 ```
 
+### Encoding and default filling
+
+```python
+cfg = ConfigManager(
+    "config.yaml",
+    "default.yaml",
+    encoding="utf-8",
+    fill_defaults=True, # add missing from default.yaml into config.yaml
+)
+```
+
+With `fill_defaults=True`, every key that exists in `default.yaml` but is
+missing from `config.yaml` is written into `config.yaml` (recursively).
+Existing values are never overwritten, and `default.yaml` itself is not modified.
+
+```yaml
+# default.yaml
+some_value: 10
+another_value: 20
+
+# config.yaml
+some_value: 15
+```
+
+After initialization with `fill_defaults=True`, `config.yaml` becomes:
+
+```yaml
+some_value: 15
+another_value: 20
+```
+
 ## License
 
 This project is licensed under the GNU General Public License v3.0. See the [LICENSE](LICENSE) file for details.
