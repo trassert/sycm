@@ -42,7 +42,7 @@ cfg = ConfigManager(
     "config.yaml",
     "default.yaml",
     encoding="utf-8",
-    fill_defaults=True, # add missing from default.yaml into config.yaml
+    fill_defaults=True,  # add missing from default.yaml into config.yaml
 )
 ```
 
